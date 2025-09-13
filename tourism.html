@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vizianagaram - Tourism</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Travel Tips - black text */
+.info-box {
+  background: #f9f9f9; /* optional light background */
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.info-box h2,
+.info-box ul,
+.info-box li {
+  color: #000000; /* black text */
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">General Info</a>
+      <a href="history.html">History</a>
+      <a href="geography.html">Geography</a>
+      <a href="demographics.html">Demographics</a>
+      <a href="infrastructure.html">Infrastructure</a>
+      <a href="economy.html">Economy</a>
+      <a href="tourism.html" class="active">Tourism</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="future.html">Future</a>
+    </nav>
+  </header>
+
+  <section>
+    <h1>Tourism in Vizianagaram</h1>
+    <p>
+      Vizianagaram is a city rich in history, culture, and scenic landscapes. Visitors can explore a blend of royal heritage, religious sites, natural beauty, and vibrant festivals.
+    </p>
+
+    <!-- Read More (Collapsible) -->
+    <button class="read-more-btn" onclick="toggleReadMore()">Read More</button>
+    <div id="more-text" class="hidden">
+      <p>
+        <b>Vizianagaram Fort</b> is a must-visit attraction, showcasing intricate architecture, historical significance, and royal artifacts.
+      </p>
+      <p>
+        Religious tourism is prominent with temples like <b>Govindapuram</b> and festivals like <b>Pydithalli Ammavari Jatara</b>, which attract thousands of visitors.
+      </p>
+      <p>
+        Nature lovers can explore the <b>Eastern Ghats hills</b>, <b>Nagavali River</b>, and <b>Tatipudi Reservoir</b> for trekking, boating, and photography.
+      </p>
+      <p>
+        Handloom markets and local crafts also add to the unique tourist experience.
+      </p>
+    </div>
+
+    <!-- Tourist Spot Cards -->
+    <h2>Popular Tourist Spots</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>Vizianagaram Fort</h3>
+        <p>Historic fort showcasing royal heritage and culture.</p>
+      </div>
+      <div class="card">
+        <h3>Govindapuram Temple</h3>
+        <p>Famous religious site attracting devotees year-round.</p>
+      </div>
+      <div class="card">
+        <h3>Tatipudi Reservoir</h3>
+        <p>Scenic reservoir with boating and picnic spots.</p>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <h2>Photo Gallery</h2>
+    <div class="gallery">
+      <img src="vizianagaram_fort.jpg" alt="Vizianagaram Fort" onclick="openImage(this.src)">
+      <img src="govindapuram.jpg" alt="Govindapuram Temple" onclick="openImage(this.src)">
+      <img src="pydithalli.jpg" alt="Pydithalli Festival" onclick="openImage(this.src)">
+    </div>
+
+    <!-- Travel Tips -->
+    <div class="info-box">
+      <h2>Travel Tips</h2>
+      <ul>
+        <li>Best time to visit: October – March</li>
+        <li>Don’t miss the Pydithalli Jatara festival</li>
+        <li>Try local Andhra cuisine and handloom shopping</li>
+        <li>Hire a guide for heritage walks</li>
+      </ul>
+    </div>
+
+    <!-- Visitor Counter -->
+    <div class="visitor-counter">
+      <p><b>Visitors to this page:</b> <span id="visitor-count">0</span></p>
+    </div>
+
+    <!-- Feedback Form -->
+    <h2>Share Your Experience</h2>
+    <form id="feedback-form">
+      <input type="text" placeholder="Your Name" required>
+      <textarea placeholder="Your Feedback" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

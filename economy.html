@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vizianagaram - Economy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Counters styling */
+    .counters div { text-align:center; margin-bottom:1rem; color:black; }
+
+    /* Accordion Styling */
+    .accordion {
+      background-color: #fff;
+      color: black;
+      cursor: pointer;
+      padding: 1rem;
+      width: 100%;
+      border: 1px solid #ccc;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      text-align: left;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .accordion.active, .accordion:hover { background-color: #eee; }
+    .panel {
+      background-color: #fff;
+      color: black;
+      padding: 0.8rem 1rem;
+      display: none;
+      border: 1px solid #ccc;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 1rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      width: 30%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header Navigation ===== -->
+  <header>
+    <nav>
+      <a href="index.html">General Info</a>
+      <a href="history.html">History</a>
+      <a href="geography.html">Geography</a>
+      <a href="demographics.html">Demographics</a>
+      <a href="infrastructure.html">Infrastructure</a>
+      <a href="economy.html" class="active">Economy</a>
+      <a href="tourism.html">Tourism</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="future.html">Future</a>
+    </nav>
+  </header>
+
+  <!-- ===== Economy Section ===== -->
+  <section id="economy">
+    <h1>Economy of Vizianagaram</h1>
+    <p>
+      Agriculture is the backbone of Vizianagaram’s economy, with fertile soil, favorable climate, and irrigation systems supporting rural livelihoods. Paddy is the primary crop, followed by sugarcane, pulses, cashew, coconut, and groundnuts. Mango orchards and cashew plantations are significant, contributing to exports.
+    </p>
+    <p>
+      The traditional handloom industry is an integral part of the economy, producing high-quality sarees and fabrics. Small-scale industries such as textiles, food processing, and granite polishing have emerged. Services like education, healthcare, and retail are steadily growing.
+    </p>
+    <p>
+      Government initiatives for industrial parks, skill development, and tourism are strengthening the economy. Vizianagaram is evolving into a diversified economy, balancing traditional agriculture with modern services and industry.
+    </p>
+
+    <!-- ===== Economic Breakdown Chart ===== -->
+    <h2>Economic Breakdown</h2>
+    <canvas id="economyChart" width="400" height="400"></canvas>
+
+    <!-- ===== Animated Counters ===== -->
+    <div class="counters" style="display:flex; gap:2rem; margin-top:1rem;">
+      <div>
+        <h2 data-target="31.86">0</h2>
+        <p>Agriculture (%)</p>
+      </div>
+      <div>
+        <h2 data-target="18.38">0</h2>
+        <p>Industry (%)</p>
+      </div>
+      <div>
+        <h2 data-target="49.76">0</h2>
+        <p>Services (%)</p>
+      </div>
+    </div>
+
+    <!-- ===== Accordion Tabs ===== -->
+    <h2>Major Sectors</h2>
+    <button class="accordion">🌾 Agriculture (31.86%)</button>
+    <div class="panel">
+      <p>Paddy, sugarcane, pulses, mango, cashew, and coconut dominate the fields. Agriculture contributes ~31.86% to the local economy.</p>
+    </div>
+
+    <button class="accordion">🧵 Handloom & Handicrafts (18.38%)</button>
+    <div class="panel">
+      <p>Traditional sarees, weaving, and crafts form a part of the industry sector contributing ~18.38% to the economy.</p>
+    </div>
+
+    <button class="accordion">🏭 Industries (18.38%)</button>
+    <div class="panel">
+      <p>Small-scale industries like textiles, granite polishing, and food processing contribute ~18.38% to the economy.</p>
+    </div>
+
+    <button class="accordion">📈 Services (49.76%)</button>
+    <div class="panel">
+      <p>Education, healthcare, retail, and other services contribute ~49.76% to the economy, dominating the sectoral distribution.</p>
+    </div>
+
+    <!-- ===== Gallery ===== -->
+    <h2>Economic Life in Pictures</h2>
+    <div class="gallery">
+      <img src="paddy_fields.jpg" alt="Paddy Fields" onclick="openImage(this.src)">
+      <img src="handloom.jpg" alt="Handloom Industry" onclick="openImage(this.src)">
+      <img src="street.jpg" alt="Local Market Street" onclick="openImage(this.src)">
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="">
+    </div>
+  </section>
+
+  <!-- ===== Script ===== -->
+  <script>
+    // ===== Animated Counters =====
+    const counters = document.querySelectorAll('.counters h2');
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        let count = parseFloat(counter.innerText);
+        let increment = target / 100;
+        if(count < target) {
+          counter.innerText = (count + increment).toFixed(2);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target.toFixed(2);
+        }
+      };
+      updateCount();
+    });
+
+    // ===== Economy Pie Chart =====
+    const ctx = document.getElementById('economyChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Agriculture', 'Industry', 'Services'],
+        datasets: [{
+          label: 'Economy Share',
+          data: [31.86, 18.38, 49.76],
+          backgroundColor: ['#4CAF50','#FF9800','#2196F3'],
+          borderColor: '#fff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { color:'black' } },
+          title: { display: true, text: 'Economic Composition of Vizianagaram', color:'black' }
+        }
+      }
+    });
+
+    // ===== Accordion Functionality =====
+    const accordions = document.querySelectorAll('.accordion');
+    accordions.forEach(acc => {
+      acc.addEventListener('click', () => {
+        acc.classList.toggle('active');
+        const panel = acc.nextElementSibling;
+        panel.style.display = panel.style.display === "block" ? "none" : "block";
+      });
+    });
+
+    // ===== Gallery Lightbox =====
+    function openImage(src) {
+      const lightbox = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lightbox.style.display = 'flex';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

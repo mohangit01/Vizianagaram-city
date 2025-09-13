@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vizianagaram - History</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Highlight Cards */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .card {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: scale(1.03); }
+
+    /* Accordion Timeline */
+    .accordion {
+      margin: 1rem 0;
+    }
+    .accordion-item {
+      background: #fff;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+    .accordion-header {
+      background: #eee;
+      padding: 0.8rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .accordion-content {
+      display: none;
+      padding: 0.8rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .gallery img {
+      width: 30%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    #lightbox img {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+    /* Ensure accordion text is dark and readable */
+#history .accordion-content {
+  color: #111111;        /* dark text */
+  background: #ffffff;   /* white background for clarity */
+  line-height: 1.6;
+}
+
+/* Optional: make headers darker too */
+#history .accordion-header {
+  color: #000000;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">General Info</a>
+      <a href="history.html">History</a>
+      <a href="geography.html">Geography</a>
+      <a href="demographics.html">Demographics</a>
+      <a href="infrastructure.html">Infrastructure</a>
+      <a href="economy.html">Economy</a>
+      <a href="tourism.html">Tourism</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="future.html">Future</a>
+    </nav>
+  </header>
+
+  <section id="history">
+    <h1>History of Vizianagaram</h1>
+    <p>
+      Vizianagaram has a rich history rooted in royalty and culture. Established in the early 18th century by Maharaja Vijayaram Raju of the Pusapati dynasty, the city emerged as a political and military stronghold in North Andhra. The construction of Vizianagaram Fort in 1713 marked the beginning of a thriving urban settlement.
+    </p>
+    <p>
+      During the 19th century, Vizianagaram became a center for arts, literature, and music. The royal court patronized Carnatic musicians, Telugu poets, and temple artisans. It earned the title of "Cultural Capital of Andhra Pradesh" for its support of classical arts and literary excellence.
+    </p>
+    <p>
+      The 20th century saw the growth of education with the establishment of Maharajah’s College in 1879. The city played an active role in the Indian independence movement, with youth participating in the Quit India Movement and freedom protests. Modern Vizianagaram continues to honor its heritage while developing as a cultural and educational hub.
+    </p>
+
+    <!-- Quick Facts Cards -->
+    <div class="highlights">
+      <div class="card"><h3>🏰 Dynasty</h3><p>Pusapati rulers founded Vizianagaram in 1713.</p></div>
+      <div class="card"><h3>⚔️ Fort</h3><p>Vizianagaram Fort built in 1713, symbol of power & defense.</p></div>
+      <div class="card"><h3>🎶 Culture</h3><p>Royal patronage of Carnatic music, Telugu poetry, temple arts.</p></div>
+      <div class="card"><h3>🎓 Education</h3><p>Maharajah’s College (1879) became a hub of learning.</p></div>
+      <div class="card"><h3>🇮🇳 Freedom</h3><p>Active role in Quit India Movement & independence struggle.</p></div>
+    </div>
+
+    <!-- Interactive Timeline (Accordion) -->
+    <h2>📜 Historical Timeline</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">18th Century (1700s)</div>
+        <div class="accordion-content">
+          Founding of Vizianagaram by Pusapati rulers. Construction of Vizianagaram Fort in 1713 as a military stronghold.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">19th Century (1800s)</div>
+        <div class="accordion-content">
+          Flourishing of arts, literature, and music under royal patronage. Rise of Vizianagaram as the "Cultural Capital of Andhra Pradesh".
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">20th Century (1900s)</div>
+        <div class="accordion-content">
+          Establishment of Maharajah’s College (1879). Student participation in Quit India Movement and freedom protests.
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">Modern Era</div>
+        <div class="accordion-content">
+          Vizianagaram continues to thrive as a cultural and educational hub, preserving its heritage while embracing development.
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <h2>🏯 Historic Landmarks</h2>
+    <div class="gallery">
+      <img src="Vizianagaram_fort.jpg" alt="Vizianagaram Fort" onclick="openImage(this.src)">
+      <img src="pydithalli.jpg" alt="Pydithalli Festival" onclick="openImage(this.src)">
+      <img src="govindapuram.jpg" alt="Govindapuram Temple" onclick="openImage(this.src)">
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="">
+    </div>
+  </section>
+
+  <script>
+    // Accordion
+    document.querySelectorAll(".accordion-header").forEach(header => {
+      header.addEventListener("click", () => {
+        const content = header.nextElementSibling;
+        content.style.display = content.style.display === "block" ? "none" : "block";
+      });
+    });
+
+    // Lightbox
+    function openImage(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+  </script>
+</body>
+</html>

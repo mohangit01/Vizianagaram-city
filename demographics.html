@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vizianagaram - Demographics</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="index.html">General Info</a>
+    <a href="history.html">History</a>
+    <a href="geography.html">Geography</a>
+    <a href="demographics.html">Demographics</a>
+    <a href="infrastructure.html">Infrastructure</a>
+    <a href="economy.html">Economy</a>
+    <a href="tourism.html">Tourism</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="future.html">Future</a>
+  </nav>
+</header>
+
+<section class="demographics-section">
+  <h1>Demographics of Vizianagaram</h1>
+
+  <!-- ===== Stats Counters ===== -->
+  <div class="stats">
+    <div class="stat">
+      <h3 id="totalPopulation">0</h3>
+      <p>Total Population</p>
+    </div>
+    <div class="stat">
+      <h3 id="literacyRate">0%</h3>
+      <p>Literacy Rate</p>
+    </div>
+    <div class="stat">
+      <h3 id="youthPopulation">0%</h3>
+      <p>Youth Population</p>
+    </div>
+    <div class="stat">
+      <h3 id="urbanPopulation">0%</h3>
+      <p>Urban Population</p>
+    </div>
+  </div>
+
+  <!-- ===== Charts ===== -->
+  <div class="charts">
+    <canvas id="genderChart"></canvas>
+    <canvas id="ageChart"></canvas>
+  </div>
+
+  <!-- ===== Gallery ===== -->
+  <div class="gallery">
+    <img src="college.jpg" alt="Students and Education" onclick="openImage(this.src)">
+    <img src="street.jpg" alt="Market Street" onclick="openImage(this.src)">
+    <img src="handloom.jpg" alt="Handloom Workers" onclick="openImage(this.src)">
+  </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+  // ===== Animated Counters =====
+  function animateValue(id, start, end, duration, suffix = '') {
+    let obj = document.getElementById(id);
+    let range = end - start;
+    let current = start;
+    let increment = range / (duration / 50);
+    let timer = setInterval(() => {
+      current += increment;
+      if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+        current = end;
+        clearInterval(timer);
+      }
+      obj.innerHTML = Math.floor(current) + suffix;
+    }, 50);
+  }
+
+  animateValue("totalPopulation", 0, 331000, 1500);
+  animateValue("literacyRate", 0, 60, 1200, '%');
+  animateValue("youthPopulation", 0, 35, 1200, '%');
+  animateValue("urbanPopulation", 0, 35, 1200, '%');
+
+  // ===== Gender & Urban/Rural Doughnut Chart =====
+  const genderCtx = document.getElementById('genderChart').getContext('2d');
+  new Chart(genderCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Male', 'Female', 'Urban', 'Rural'],
+      datasets: [{
+        data: [48, 52, 35, 65],
+        backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        title: { display: true, text: 'Gender & Urban/Rural Population' }
+      }
+    }
+  });
+
+  // ===== Age Distribution Radar Chart =====
+  const ageCtx = document.getElementById('ageChart').getContext('2d');
+  new Chart(ageCtx, {
+    type: 'radar',
+    data: {
+      labels: ['Children (<14)', 'Youth (15-34)', 'Adults (35-59)', 'Seniors (60+)'],
+      datasets: [{
+        label: 'Population % by Age Group',
+        data: [30, 35, 25, 10],
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        borderColor: 'rgba(255, 99, 132, 1)',
+        pointBackgroundColor: 'rgba(255, 99, 132, 1)'
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        r: { beginAtZero: true, max: 100 }
+      },
+      plugins: {
+        legend: { position: 'bottom' },
+        title: { display: true, text: 'Age Distribution of Population' }
+      }
+    }
+  });
+
+  // ===== Gallery Lightbox =====
+  function openImage(src) {
+    const lightbox = document.createElement("div");
+    lightbox.id = "lightbox";
+    lightbox.style.position = "fixed";
+    lightbox.style.top = "0";
+    lightbox.style.left = "0";
+    lightbox.style.width = "100%";
+    lightbox.style.height = "100%";
+    lightbox.style.background = "rgba(0,0,0,0.8)";
+    lightbox.style.display = "flex";
+    lightbox.style.alignItems = "center";
+    lightbox.style.justifyContent = "center";
+    lightbox.style.zIndex = "10000";
+    lightbox.addEventListener("click", () => document.body.removeChild(lightbox));
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.style.maxWidth = "90%";
+    img.style.maxHeight = "90%";
+    img.style.borderRadius = "10px";
+    lightbox.appendChild(img);
+
+    document.body.appendChild(lightbox);
+  }
+</script>
+</body>
+</html>

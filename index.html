@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vizianagaram</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    /* ===== Body Overlay & Base ===== */
+    .body-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: -1; }
+    body { font-family: Arial, sans-serif; transition: background 0.3s, color 0.3s; }
+    body.dark { background: #121212; color: #eee; }
+
+    /* ===== Typing Text ===== */
+    .typing-text { overflow: hidden; border-right: .15em solid orange; white-space: nowrap; margin: 0 auto; letter-spacing: .1em; animation: typing 4s steps(30, end), blink .75s step-end infinite; }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { from,to { border-color: transparent } 50% { border-color: orange; } }
+
+    /* ===== Stats Boxes ===== */
+    .stats { display: flex; justify-content: space-around; margin: 30px 0; padding: 20px; background: #0077b6; border-radius: 10px; color: white; }
+    body.dark .stats { background: #005f73; color: white; }
+    .stat { text-align: center; }
+    .stat h2 { font-size: 2.2em; color: white; }
+    .stat p { font-size: 1.1em; font-weight: bold; color: white; }
+
+    /* ===== Buttons ===== */
+    #backToTop { position: fixed; bottom: 20px; right: 20px; background: #0077b6; color: white; border: none; padding: 12px 16px; border-radius: 50%; cursor: pointer; font-size: 18px; display: none; box-shadow: 0 3px 8px rgba(0,0,0,0.3); }
+    #backToTop:hover { background: #005f73; }
+    #themeToggle { position: fixed; top: 15px; right: 15px; background: #ff9800; border: none; padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; z-index: 1000; }
+    #readMoreBtn { margin-top: 12px; padding: 8px 14px; background: #0077b6; color: white; border: none; border-radius: 5px; cursor: pointer; transition: background 0.3s; }
+    #readMoreBtn:hover { background: #005f73; }
+
+    /* ===== Reveal Animation ===== */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* ===== Collapsible FAQ ===== */
+    .collapsible { background: #0077b6; color: white; cursor: pointer; padding: 12px; width: 100%; border: none; outline: none; text-align: left; margin: 5px 0; border-radius: 5px; }
+    .content { padding: 10px; display: none; background: #f1f1f1; border-radius: 5px; }
+
+    /* ===== Slideshow ===== */
+    #slideshow { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 2000; }
+    #slideshow img { max-width: 90%; max-height: 80%; border-radius: 10px; }
+    .slide-btn { position: absolute; top: 50%; font-size: 2em; color: white; background: rgba(0,0,0,0.5); border: none; cursor: pointer; padding: 8px 12px; border-radius: 50%; }
+    #prevBtn { left: 30px; } #nextBtn { right: 30px; } #closeBtn { top: 20px; right: 20px; font-size: 1.5em; }
+
+    /* ===== Weather ===== */
+    #weather { background: #f5f5f5; padding: 15px; margin: 20px 0; border-radius: 10px; text-align: center; }
+
+    /* ===== Welcome Section ===== */
+    #welcome { height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; background: url("greencity.jpg") no-repeat center center/cover; color: white; text-align: center; }
+    .welcome-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); }
+    .welcome-content { position: relative; z-index: 1; }
+    .welcome-content h1 { font-size: 2.5em; margin-bottom: 10px; }
+    .welcome-content p { font-size: 1.2em; margin-bottom: 15px; }
+    .welcome-content .btn-go { display: inline-block; margin-top: 15px; padding: 10px 18px; background: #ff9800; color: white; border-radius: 6px; text-decoration: none; transition: background 0.3s; }
+    .welcome-content .btn-go:hover { background: #e68900; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  </style>
+</head>
+<body>
+  <div class="body-overlay"></div>
+  <button id="themeToggle">🌙 Dark Mode</button>
+
+  <!-- Welcome Section -->
+  <section id="welcome">
+    <div class="welcome-overlay">
+      <div class="welcome-content">
+        <h1 class="typing-text">Welcome to Vizianagaram</h1>
+        <p>The City of Victory – rich heritage, scenic beauty, and vibrant culture!</p>
+        <a href="#general-info" class="btn-go">Explore the City ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Header Navigation -->
+  <header>
+    <nav>
+      <a href="#general-info">General Info</a>
+      <a href="history.html">History</a>
+      <a href="geography.html">Geography</a>
+      <a href="demographics.html">Demographics</a>
+      <a href="infrastructure.html">Infrastructure</a>
+      <a href="economy.html">Economy</a>
+      <a href="tourism.html">Tourism</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="future.html">Future</a>
+      <a href="#map-section">Map</a>
+    </nav>
+  </header>
+
+  <!-- General Info -->
+  <section id="general-info" class="reveal">
+    <h1>About Vizianagaram</h1>
+    <p>Vizianagaram, often called the "City of Victory," is located in the northern coastal region of Andhra Pradesh. Known for its rich cultural heritage and historical significance, the city has been a center of education, arts, and trade for centuries.</p>
+    <div id="more-text" class="content">
+      <p>The iconic Vizianagaram Fort, built in the 18th century by the Pusapati rulers, stands as a proud symbol of the region’s glorious past. The city is also famous for the <b>Pydithalli Ammavari Jatara</b>, one of the largest traditional festivals that attracts lakhs of devotees every year.</p>
+      <p>Strategically located near Visakhapatnam, Vizianagaram is witnessing rapid modernization with projects like the <b>Bhogapuram International Airport</b>, smart city initiatives, and growing IT and education sectors. Agriculture also plays a key role, with crops like paddy, sugarcane, and pulses sustaining the rural economy.</p>
+      <p>The district is blessed with scenic landscapes — the Eastern Ghats, reservoirs like <b>Thatipudi</b>, and lush green fields. Traditional art forms such as <b>Kuchipudi dance</b> and folk music add to its vibrant cultural identity.</p>
+    </div>
+    <button id="readMoreBtn" onclick="toggleReadMore()">Read More</button>
+
+    <div class="stats">
+      <div class="stat"><h2 id="population">0</h2><p>Population</p></div>
+      <div class="stat"><h2 id="area">0</h2><p>Area (sq.km)</p></div>
+      <div class="stat"><h2 id="literacy">0%</h2><p>Literacy Rate</p></div>
+    </div>
+
+    <div id="weather">Loading current weather...</div>
+
+    <div class="gallery">
+      <img src="Vizianagaram_fort.jpg" alt="Vizianagaram Fort" onclick="openSlideshow(0)">
+      <img src="street.jpg" alt="City Streets" onclick="openSlideshow(1)">
+      <img src="railway_station.jpg" alt="Railway Station" onclick="openSlideshow(2)">
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="reveal">
+    <h2>Quick Facts</h2>
+    <button class="collapsible">🏰 Historical Importance</button>
+    <div class="content"><p>Home to Vizianagaram Fort and Pusapati dynasty heritage.</p></div>
+    <button class="collapsible">📍 Location</button>
+    <div class="content"><p>Located in north Andhra Pradesh, surrounded by Eastern Ghats.</p></div>
+    <button class="collapsible">🎉 Festivals</button>
+    <div class="content"><p>Pydithalli Ammavari Jatara is the grand annual festival.</p></div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map-section" class="reveal">
+    <h2>🗺️ Explore Vizianagaram on the Map</h2>
+    <div id="map" style="height: 500px; border-radius: 10px;"></div>
+  </section>
+
+  <!-- Back to Top -->
+  <button id="backToTop">↑</button>
+
+  <!-- Slideshow Modal -->
+  <div id="slideshow">
+    <button class="slide-btn" id="closeBtn" onclick="closeSlideshow()">✖</button>
+    <button class="slide-btn" id="prevBtn" onclick="prevImage()">❮</button>
+    <img id="slideshow-img" src="">
+    <button class="slide-btn" id="nextBtn" onclick="nextImage()">❯</button>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // ===== Theme Toggle =====
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    // ===== Back to Top =====
+    const backBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => { backBtn.style.display = window.scrollY > 300 ? "block" : "none"; });
+    backBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    // ===== Reveal Sections =====
+    const reveals = document.querySelectorAll(".reveal");
+    const revealOnScroll = () => { reveals.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < window.innerHeight - 50) s.classList.add("active"); }); };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // ===== Read More =====
+    function toggleReadMore() {
+      const moreText = document.getElementById("more-text");
+      const btn = document.getElementById("readMoreBtn");
+      if(moreText.style.display === "block") { moreText.style.display = "none"; btn.textContent = "Read More"; }
+      else { moreText.style.display = "block"; btn.textContent = "Read Less"; }
+    }
+
+    // ===== FAQ Collapsible =====
+    const coll = document.querySelectorAll(".collapsible");
+    coll.forEach(btn => { btn.addEventListener("click", () => { const c = btn.nextElementSibling; c.style.display = c.style.display === "block" ? "none" : "block"; }); });
+
+    // ===== Slideshow =====
+    const slideshowImages = ["Vizianagaram_fort.jpg","street.jpg","railway_station.jpg"];
+    let currentSlide = 0;
+    const slideshow = document.getElementById("slideshow");
+    const slideshowImg = document.getElementById("slideshow-img");
+    function openSlideshow(i){currentSlide=i; slideshowImg.src=slideshowImages[currentSlide]; slideshow.style.display="flex";}
+    function closeSlideshow(){slideshow.style.display="none";}
+    function prevImage(){currentSlide=(currentSlide-1+slideshowImages.length)%slideshowImages.length; slideshowImg.src=slideshowImages[currentSlide];}
+    function nextImage(){currentSlide=(currentSlide+1)%slideshowImages.length; slideshowImg.src=slideshowImages[currentSlide];}
+
+    // ===== Stats Counter =====
+    function animateCounter(id,target){let count=0;const el=document.getElementById(id);const step=Math.ceil(target/100);const interval=setInterval(()=>{count+=step;if(count>=target){count=target;clearInterval(interval);}el.textContent=count;},20);}
+    animateCounter("population",331000);
+    animateCounter("area",80);
+    animateCounter("literacy",78);
+
+    // ===== Leaflet Map =====
+    const map=L.map("map").setView([18.1160,83.4160],12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19, attribution:"&copy; OpenStreetMap contributors"}).addTo(map);
+    L.marker([18.1160,83.4160]).addTo(map).bindPopup("<b>Vizianagaram</b><br>The City of Victory.").openPopup();
+
+    // ===== Weather Placeholder =====
+    document.getElementById("weather").innerHTML = "🌤️ Current Weather: Sunny, 32°C";
+  </script>
+</body>
+</html>

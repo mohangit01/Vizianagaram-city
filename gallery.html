@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vizianagaram - Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="index.html">General Info</a>
+    <a href="history.html">History</a>
+    <a href="geography.html">Geography</a>
+    <a href="demographics.html">Demographics</a>
+    <a href="infrastructure.html">Infrastructure</a>
+    <a href="economy.html">Economy</a>
+    <a href="tourism.html">Tourism</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="future.html">Future</a>
+  </nav>
+</header>
+
+<section>
+  <h1>Photo Gallery</h1>
+
+  <!-- ===== Filter Buttons ===== -->
+  <div class="filter-buttons">
+    <button onclick="filterGallery('all')">All</button>
+    <button onclick="filterGallery('nature')">Nature</button>
+    <button onclick="filterGallery('culture')">Culture</button>
+    <button onclick="filterGallery('landmark')">Landmarks</button>
+    <button onclick="filterGallery('future')">Future</button>
+  </div>
+
+  <!-- ===== Gallery Grid ===== -->
+  <div class="gallery">
+    <div class="gallery-item nature">
+      <img src="beach.jpg" alt="Beach" onclick="openImage(this.src)">
+      <span class="caption">Beach</span>
+    </div>
+    <div class="gallery-item culture">
+      <img src="college.jpg" alt="College" onclick="openImage(this.src)">
+      <span class="caption">College</span>
+    </div>
+    <div class="gallery-item nature">
+      <img src="eastern_ghats.jpg" alt="Eastern Ghats" onclick="openImage(this.src)">
+      <span class="caption">Eastern Ghats</span>
+    </div>
+    <div class="gallery-item culture">
+      <img src="govindapuram.jpg" alt="Govindapuram" onclick="openImage(this.src)">
+      <span class="caption">Govindapuram</span>
+    </div>
+    <div class="gallery-item culture">
+      <img src="handloom.jpg" alt="Handloom" onclick="openImage(this.src)">
+      <span class="caption">Handloom Industry</span>
+    </div>
+    <div class="gallery-item nature">
+      <img src="nagavaliriver.jpg" alt="Nagavali River" onclick="openImage(this.src)">
+      <span class="caption">Nagavali River</span>
+    </div>
+    <div class="gallery-item nature">
+      <img src="paddy_fields.jpg" alt="Paddy Fields" onclick="openImage(this.src)">
+      <span class="caption">Paddy Fields</span>
+    </div>
+    <div class="gallery-item culture">
+      <img src="pydithalli.jpg" alt="Pydithalli" onclick="openImage(this.src)">
+      <span class="caption">Pydithalli Festival</span>
+    </div>
+    <div class="gallery-item landmark">
+      <img src="railway_station.jpg" alt="Railway Station" onclick="openImage(this.src)">
+      <span class="caption">Railway Station</span>
+    </div>
+    <div class="gallery-item culture">
+      <img src="street.jpg" alt="Street" onclick="openImage(this.src)">
+      <span class="caption">Street Life</span>
+    </div>
+    <div class="gallery-item nature">
+      <img src="tatipudi-reservoir.jpg" alt="Tatipudi Reservoir" onclick="openImage(this.src)">
+      <span class="caption">Tatipudi Reservoir</span>
+    </div>
+    <div class="gallery-item landmark">
+      <img src="Vizianagaram_fort.jpg" alt="Vizianagaram Fort" onclick="openImage(this.src)">
+      <span class="caption">Vizianagaram Fort</span>
+    </div>
+    <div class="gallery-item future">
+  <img src="smartcity.jpg" alt="Smart City Development" onclick="openImage(this.src)">
+  <span class="caption">Smart City</span>
+</div>
+
+<div class="gallery-item future">
+  <img src="greencity.jpg" alt="Green City Project" onclick="openImage(this.src)">
+  <span class="caption">Green City</span>
+</div>
+
+<div class="gallery-item future">
+  <img src="industrialpark.jpg" alt="Industrial Park" onclick="openImage(this.src)">
+  <span class="caption">Industrial Park</span>
+</div>
+  </div>
+
+  <!-- ===== Slideshow Modal ===== -->
+  <div id="slideshow" class="slideshow">
+    <span class="close" onclick="closeSlideshow()">&times;</span>
+    <img id="slideshow-img" src="">
+    <div class="nav">
+      <button onclick="prevImage()">⟨</button>
+      <button onclick="nextImage()">⟩</button>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
